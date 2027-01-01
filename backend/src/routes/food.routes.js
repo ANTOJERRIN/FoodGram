@@ -3,6 +3,7 @@ const router = express.Router();
 const foodController = require("../controllers/food.controller");
 const authMiddleware = require("../middlewares/auth.middleware");
 const multer = require("multer");
+const requireVideo = require("../middlewares/requireVideo");
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -12,6 +13,7 @@ router.post(
   "/",
   authMiddleware.authFoodPartnerMiddleware,
   upload.single("video"),
+  requireVideo,
   foodController.createFood
 );  
 
